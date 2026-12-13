@@ -8,9 +8,9 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  // 固定试卷组成：20 选择 ×1 + 15 填空 ×1 + 15 判断 ×1 + 5 简答 ×10
-  var SPEC = { choice: 20, fill: 15, judge: 15, short: 5 };
-  var SCORE = { choice: 1, fill: 1, judge: 1, short: 10 };
+  // 固定试卷组成：20 选择 ×1 + 10 填空 ×2空 ×1 + 10 判断 ×1 + 5 简答 ×10
+  var SPEC = { choice: 20, fill: 10, judge: 10, short: 5 };
+  var SCORE = { choice: 1, fill: 2, judge: 1, short: 10 };
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -36,7 +36,12 @@
     var used = new Set();
     var sections = [];
     types.forEach(function (t) {
-      var pool = shuffle(bank.filter(function (q) { return q.type === t && !used.has(q.id); }));
+      var pool = shuffle(bank.filter(function (q) {
+        if (q.type !== t || used.has(q.id)) return false;
+        // 填空题固定每题两空，每空 1 分；不抽单空或三空及以上题目。
+        if (t === "fill" && (!Array.isArray(q.answer) || q.answer.length !== 2)) return false;
+        return true;
+      }));
       var picked = pool.slice(0, SPEC[t]);
       picked.forEach(function (q) { used.add(q.id); });
       if (t === "choice") picked = picked.map(shuffleChoices);
