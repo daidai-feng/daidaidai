@@ -73,7 +73,7 @@
 <body>
 <header>
   <h1>📝 学术论文写作 · 模拟考试</h1>
-  <span class="sub">不定项选择 20×1 分 ｜ 填空 15×1 分 ｜ 判断 15×1 分 ｜ 简答 5×10 分（直接呈现参考答案）</span>
+  <span class="sub">不定项选择 20×1 分 ｜ 填空 10 题×2 空×1 分 ｜ 判断 10×1 分 ｜ 简答 5×10 分（直接呈现参考答案）</span>
 </header>
 
 <main>
@@ -127,7 +127,7 @@
     paper.sections.forEach(function (sec, si) {
       var h = document.createElement('div');
       h.className = 'section-title';
-      h.textContent = ['一、不定项选择题（每题 1 分）', '二、填空题（每题 1 分）', '三、判断题（每题 1 分）', '四、简答题（每题 10 分，参考答案已给出）'][si];
+      h.textContent = ['一、不定项选择题（每题 1 分）', '二、填空题（每题两空，每空 1 分）', '三、判断题（每题 1 分）', '四、简答题（每题 10 分，参考答案已给出）'][si];
       box.appendChild(h);
       sec.questions.forEach(function (q, qi) {
         no++;
@@ -236,8 +236,8 @@
       '<div style="display:flex;gap:26px;flex-wrap:wrap;align-items:center">' +
       '<div>总分 <span class="big">' + total.toFixed(1) + ' <small>/ 100</small></span></div>' +
       '<div class="ok">✓ 选择 ' + choiceScore.toFixed(1) + ' / 20</div>' +
-      '<div class="ok">✓ 填空 ' + fillScore.toFixed(1) + ' / 15</div>' +
-      '<div class="ok">✓ 判断 ' + judgeScore.toFixed(1) + ' / 15</div>' +
+      '<div class="ok">✓ 填空 ' + fillScore.toFixed(1) + ' / 20</div>' +
+      '<div class="ok">✓ 判断 ' + judgeScore.toFixed(1) + ' / 10</div>' +
       '<div class="ok">✓ 简答 ' + shortScore + ' / 50（参考答案已呈现）</div>' +
       '</div>' +
       '<div style="margin-top:8px;font-size:12px;color:#64748b">提示：交卷后题目锁定；再点「交卷批改」或「重新抽一套」生成新卷。Parts标记：绿=正确、红=错误、粉=未作答。</div>';
