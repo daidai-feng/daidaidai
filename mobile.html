@@ -51,20 +51,20 @@
   <div class="wrap">
     <div class="rule-card">
       <div class="rule"><span class="num">20</span><div><b>不定项选择题</b><small>每题 1 分，全部选对才得分</small></div></div>
-      <div class="rule"><span class="num">15</span><div><b>填空题</b><small>每题 1 分，按空给分，默认顺序不限</small></div></div>
-      <div class="rule"><span class="num">15</span><div><b>判断题</b><small>每题 1 分，判断正误</small></div></div>
+      <div class="rule"><span class="num">10</span><div><b>填空题</b><small>每题 2 空，每空 1 分，默认顺序不限</small></div></div>
+      <div class="rule"><span class="num">10</span><div><b>判断题</b><small>每题 1 分，判断正误</small></div></div>
       <div class="rule"><span class="num">5</span><div><b>简答题</b><small>每题 10 分，直接呈现参考答案</small></div></div>
     </div>
     <button class="primary" id="startBtn">开始考试</button>
     <button class="text-link" id="shareBtn">分享手机版给同学</button>
     <a class="text-link" href="index.html?desktop=1">使用电脑版界面</a>
-    <p class="note">共 55 题，满分 100 分。简答无需作答，计分时固定计 50 分。<br>作答仅保存在当前页面，刷新将重新抽题。</p>
+    <p class="note">共 45 题，满分 100 分。简答无需作答，计分时固定计 50 分。<br>作答仅保存在当前页面，刷新将重新抽题。</p>
   </div>
 </section>
 
 <section id="examScreen" class="screen">
   <div class="exam-top">
-    <div class="top-row"><button class="icon-btn" id="quitBtn">退出</button><div class="title"><b id="progressText">第 1 / 55 题</b><small id="answeredText">已答 0 / 50</small></div><button class="icon-btn" id="mapBtn">题卡</button></div>
+    <div class="top-row"><button class="icon-btn" id="quitBtn">退出</button><div class="title"><b id="progressText">第 1 / 45 题</b><small id="answeredText">已答 0 / 40</small></div><button class="icon-btn" id="mapBtn">题卡</button></div>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
   </div>
   <main class="wrap"><div class="qcard" id="questionCard"></div></main>
@@ -77,8 +77,8 @@
   <div class="wrap">
     <div class="score-grid">
       <div class="score-item"><small>不定项选择</small><b id="choiceScore">0 / 20</b></div>
-      <div class="score-item"><small>填空题</small><b id="fillScore">0 / 15</b></div>
-      <div class="score-item"><small>判断题</small><b id="judgeScore">0 / 15</b></div>
+      <div class="score-item"><small>填空题</small><b id="fillScore">0 / 20</b></div>
+      <div class="score-item"><small>判断题</small><b id="judgeScore">0 / 10</b></div>
       <div class="score-item"><small>简答题（参考答案）</small><b>50 / 50</b></div>
     </div>
     <div class="result-actions"><button class="secondary" id="wrongBtn">只看错题</button><button class="secondary" id="retryBtn">再考一套</button></div>
@@ -125,8 +125,9 @@
     return true;
   }
   function answeredCount(){return flat.filter(function(x){return x.type!=='short'&&answered(x);}).length;}
+  function objectiveTotal(){return flat.filter(function(x){return x.type!=='short';}).length;}
   function updateProgress(){
-    var done=answeredCount();$('progressText').textContent='第 '+(current+1)+' / '+flat.length+' 题';$('answeredText').textContent='已答 '+done+' / 50';$('progressFill').style.width=(done/50*100)+'%';
+    var done=answeredCount(),total=objectiveTotal();$('progressText').textContent='第 '+(current+1)+' / '+flat.length+' 题';$('answeredText').textContent='已答 '+done+' / '+total;$('progressFill').style.width=(done/total*100)+'%';
     $('prevBtn').disabled=current===0;$('nextBtn').disabled=current===flat.length-1;
     var items=$('mapGrid').children;for(var i=0;i<items.length;i++){items[i].classList.toggle('done',flat[i].type!=='short'&&answered(flat[i]));items[i].classList.toggle('current',i===current);}
   }
@@ -137,7 +138,7 @@
   function renderQuestion(){
     if(!flat.length)return;
     var item=flat[current],q=item.q,key=keyOf(item),a=answers[key];
-    var html='<div class="badges"><span class="badge">'+typeName(item.type)+'</span><span class="badge score">'+(item.type==='short'?'10 分':'1 分')+'</span>'+(q.ordered?'<span class="badge order">按顺序作答</span>':'')+'</div>';
+    var html='<div class="badges"><span class="badge">'+typeName(item.type)+'</span><span class="badge score">'+(item.type==='short'?'10 分':(item.type==='fill'?'2 分（2 空）':'1 分'))+'</span>'+(q.ordered?'<span class="badge order">按顺序作答</span>':'')+'</div>';
     html+='<div class="qno">第 '+(current+1)+' 题</div><div class="stem">'+formatStem(q)+'</div>';
     if(item.type==='choice'){
       html+='<div class="options">'+q.options.map(function(opt,i){var checked=a&&a.indexOf(i)>=0?' checked':'';return '<label class="opt"><input type="checkbox" data-i="'+i+'"'+checked+'><span class="letter">'+LETTERS[i]+'</span><span class="opt-text">'+esc(opt)+'</span></label>';}).join('')+'</div>';
@@ -173,7 +174,7 @@
   function renderResult(){
     var scores={choice:0,fill:0,judge:0};lastResults.forEach(function(r){if(scores[r.q.type]!==undefined)scores[r.q.type]+=r.score;});
     var total=scores.choice+scores.fill+scores.judge+50,objective=total-50;
-    $('totalScore').textContent=total.toFixed(1);$('choiceScore').textContent=scores.choice.toFixed(1)+' / 20';$('fillScore').textContent=scores.fill.toFixed(1)+' / 15';$('judgeScore').textContent=scores.judge.toFixed(1)+' / 15';
+    $('totalScore').textContent=total.toFixed(1);$('choiceScore').textContent=scores.choice.toFixed(1)+' / 20';$('fillScore').textContent=scores.fill.toFixed(1)+' / 20';$('judgeScore').textContent=scores.judge.toFixed(1)+' / 10';
     $('scoreComment').textContent=objective>=45?'客观题掌握得很扎实，继续保持！':objective>=35?'整体不错，再看看错题巩固一下。':objective>=25?'有提升空间，建议重点复习错题解析。':'建议回到背诵资料，系统复习后再测一次。';
     onlyWrong=false;$('wrongBtn').classList.remove('active');$('wrongBtn').textContent='只看错题';renderResultList();
   }
