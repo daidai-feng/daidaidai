@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学术论文写作 · 模拟考试</title>
+<script>
+// 手机访问自动进入专用界面；链接带 desktop=1 时可强制使用电脑版。
+(function(){
+  var params = new URLSearchParams(location.search);
+  if (window.innerWidth <= 768 && !params.has('desktop')) {
+    location.replace('mobile.html');
+  }
+})();
+</script>
 <style>
   :root { --ink:#1a1a2e; --accent:#2563eb; --green:#16a34a; --red:#dc2626; --line:#d8d8e0; --bg:#f4f6fb; }
   * { box-sizing:border-box; margin:0; padding:0; }
