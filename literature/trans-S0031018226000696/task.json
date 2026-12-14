@@ -1,0 +1,382 @@
+{
+  "version": 2,
+  "task_id": "afc354bb-0f37-43a1-90d2-ecccd42b7756",
+  "created_at": "2026-12-12T05:13:34.528246+00:00",
+  "source": {
+    "path": "C:\\edge download\\1-s2.0-S0031018226000696-main.pdf",
+    "sha256": "d3f07f35361abbf6781d40c20c1c185c9540ae034b466b2bea45432dc6c5154b",
+    "page_count": 10
+  },
+  "dpi": 240,
+  "selected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "pages": {
+    "1": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "4b668dcb-6970-4882-8c1c-15f266407f7c",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:00.566557+00:00",
+          "prompt": "prompts/4b668dcb-6970-4882-8c1c-15f266407f7c.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0001-attempt-1.png",
+          "recorded_at": "2026-12-12T05:19:43.539599+00:00",
+          "output_sha256": "df75c970a356fab4ab56b290bac1ed11f2f16702740d433e4764ab0874529a85",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-01-zh_1797052515861_4d5853cf.png"
+        }
+      ],
+      "input": "input/page-0001.png",
+      "selected_attempt_id": "4b668dcb-6970-4882-8c1c-15f266407f7c",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "abafc4f7c2486c0571a3fcaf48873aca329df945dbaf3caf8dedd5eaede9f3ff",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "2": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "6b7aa75c-4b01-4f44-869a-dfbe9cbe6015",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:02.237555+00:00",
+          "prompt": "prompts/6b7aa75c-4b01-4f44-869a-dfbe9cbe6015.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0002-attempt-1.png",
+          "recorded_at": "2026-12-12T05:19:46.478336+00:00",
+          "output_sha256": "6700f0161280b2905bf7d355de44ae720f2070cd7d4c228fb41f391c6be0ab0a",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-02-zh_1797052544863_6086c045.png"
+        }
+      ],
+      "input": "input/page-0002.png",
+      "selected_attempt_id": "6b7aa75c-4b01-4f44-869a-dfbe9cbe6015",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "56c9f6230369f6f2f1bb3d5f5becf80621a7615e5be2d8c11f6ab655ab9cb028",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "3": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "d8e86fe3-5fee-4baa-b92f-05be661ba9bc",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:08.540235+00:00",
+          "prompt": "prompts/d8e86fe3-5fee-4baa-b92f-05be661ba9bc.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0003-attempt-1.png",
+          "recorded_at": "2026-12-12T05:19:48.357692+00:00",
+          "output_sha256": "105e4e4837e2524668927ed9ed95780a65d2ed6ec9024ac1092a23b31b1fc985",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-03-zh_1797052567950_9c0c9b19.png"
+        }
+      ],
+      "input": "input/page-0003.png",
+      "selected_attempt_id": "d8e86fe3-5fee-4baa-b92f-05be661ba9bc",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "e9dcaddb8d7c9f50616576ed09f0e3bb379046432ab305f2deda94483273b11b",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "4": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "f3b3829b-ad66-4bd4-b3f9-0cf9426be520",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:11.357778+00:00",
+          "prompt": "prompts/f3b3829b-ad66-4bd4-b3f9-0cf9426be520.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0004-attempt-1.png",
+          "recorded_at": "2026-12-12T05:19:50.779284+00:00",
+          "output_sha256": "1c31481db9da857bdffb7a02a2c13c734b0d7a1376211c1b9e8ed6e1772b943b",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-04-zh_1797052583799_cdde8a21.png"
+        }
+      ],
+      "input": "input/page-0004.png",
+      "selected_attempt_id": "f3b3829b-ad66-4bd4-b3f9-0cf9426be520",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "fd36d6e1377cad10c23d8d1beb7d0f24d396088ac8f18609f79f6ee8295b42f0",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "5": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "bbc76d0d-6219-4435-b84e-48f17a7ebe8e",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:12.252649+00:00",
+          "prompt": "prompts/bbc76d0d-6219-4435-b84e-48f17a7ebe8e.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0005-attempt-1.png",
+          "recorded_at": "2026-12-12T05:19:53.566561+00:00",
+          "output_sha256": "3bd82c76361799a365e805a52b73886b8b6addd596894134d1ee9bb3f5bd7e7e",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-05-zh_1797052612828_3383b089.png"
+        }
+      ],
+      "input": "input/page-0005.png",
+      "selected_attempt_id": "bbc76d0d-6219-4435-b84e-48f17a7ebe8e",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "707d3ffc9805a9ab77f3c4d9ed75ec3c3e6bec99920f76bffebe371374b6ba76",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "6": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "275183cf-e1e8-44a5-af2b-db6d53be0ee7",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:13.327223+00:00",
+          "prompt": "prompts/275183cf-e1e8-44a5-af2b-db6d53be0ee7.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0006-attempt-1.png",
+          "recorded_at": "2026-12-12T05:19:56.593376+00:00",
+          "output_sha256": "23a25ae85c08027d1420d4066e435f593498d5a9372ffcf1a0be1a802d286fa0",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-06-zh_1797052641320_9432e4d5.png"
+        }
+      ],
+      "input": "input/page-0006.png",
+      "selected_attempt_id": "275183cf-e1e8-44a5-af2b-db6d53be0ee7",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "9e193d0d487f70d9fee6ffb33c1a683f25384a47358108b62e7ae6edd8a6e4c9",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "7": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "5d62242b-90fc-4ee9-aaf8-750006cd6f52",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:14.170638+00:00",
+          "prompt": "prompts/5d62242b-90fc-4ee9-aaf8-750006cd6f52.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0007-attempt-1.png",
+          "recorded_at": "2026-12-12T05:19:58.795751+00:00",
+          "output_sha256": "68b85927659c85247c04d092b4f560d0b8104b30b5a28ff1813749c867c6dfe7",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-07-zh_1797052693464_9879bb01.png"
+        }
+      ],
+      "input": "input/page-0007.png",
+      "selected_attempt_id": "5d62242b-90fc-4ee9-aaf8-750006cd6f52",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "2d36d0f2225216cc6668dc6b8bf77df440288e1f7b332ad09b09cfaa4840a92a",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "8": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "bc86de5a-16a1-44cd-af03-40af22c56934",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:15.021645+00:00",
+          "prompt": "prompts/bc86de5a-16a1-44cd-af03-40af22c56934.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0008-attempt-1.png",
+          "recorded_at": "2026-12-12T05:19:59.967162+00:00",
+          "output_sha256": "d950c6ebc0038cf92712afb851c648331aeec7c0923536c150c7d8efc83a6d1c",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-08-zh_1797052718545_5ed0143e.png"
+        }
+      ],
+      "input": "input/page-0008.png",
+      "selected_attempt_id": "bc86de5a-16a1-44cd-af03-40af22c56934",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "0637f45b5bf6c357c15a45c20aff0f4cb664f9ced59ac6d11c4e8431d3581feb",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "9": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "b4cd52a4-d20f-4db5-8c48-074b4752b908",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:15.705837+00:00",
+          "prompt": "prompts/b4cd52a4-d20f-4db5-8c48-074b4752b908.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0009-attempt-1.png",
+          "recorded_at": "2026-12-12T05:20:00.688206+00:00",
+          "output_sha256": "967ea2d74eed1746624c2f8f9ae68fd2bf7931c06c7906603916178b4ba2cc06",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-09-zh_1797052754616_a1055a6d.png"
+        }
+      ],
+      "input": "input/page-0009.png",
+      "selected_attempt_id": "b4cd52a4-d20f-4db5-8c48-074b4752b908",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "2af43f53cfdf44983a313c10f927a77af28cd128d8deb3897834136745257d88",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    },
+    "10": {
+      "attempts": 1,
+      "attempt_records": [
+        {
+          "attempt_id": "3783150b-0f89-444a-bd6a-b50c14411b76",
+          "attempt_number": 1,
+          "purpose": "initial",
+          "state": "recorded",
+          "reserved_at": "2026-12-12T05:14:16.234374+00:00",
+          "prompt": "prompts/3783150b-0f89-444a-bd6a-b50c14411b76.md",
+          "prompt_sha256": "858343e37f141239a2b0cd7b618dd62f6564755cb3c3db0f136f56a23933eb58",
+          "prompt_source": "C:\\Qoder CN\\制造垃圾\\literature\\trans-S0031018226000696\\generation-prompt.md",
+          "output": "output/page-0010-attempt-1.png",
+          "recorded_at": "2026-12-12T05:20:01.705677+00:00",
+          "output_sha256": "75b524c4d5590d23ea6a02bf844d3ee23c7677613b28d9ccd6b627fc5eb7eeb8",
+          "output_dimensions": [
+            768,
+            1024
+          ],
+          "generated_source": "C:\\Qoder CN\\制造垃圾\\vibe_images\\palaeo-113606-page-10-zh_1797052772558_9fbc7963.png"
+        }
+      ],
+      "input": "input/page-0010.png",
+      "selected_attempt_id": "3783150b-0f89-444a-bd6a-b50c14411b76",
+      "selection_confirmed": true,
+      "source_page_size": [
+        595.2760009765625,
+        793.7009887695312
+      ],
+      "input_sha256": "9182a70a9e73372f106b2bafc46461eee4a68c613489b05a9975da7c44080005",
+      "input_dimensions": [
+        1985,
+        2646
+      ]
+    }
+  },
+  "assemblies": [],
+  "policy": {
+    "max_in_flight": 10,
+    "max_attempts_per_page": 1
+  },
+  "legacy_review_exempt": false,
+  "updated_at": "2026-12-12T05:20:01.705677+00:00"
+}

@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "generated_at": "2026-12-11T13:13:47.214Z",
+  "request": {
+    "topic": "",
+    "title": "",
+    "dois": [
+      "10.1016/j.palaeo.2026.113606"
+    ],
+    "pdf_url": "",
+    "si_requested": false,
+    "language_override": "",
+    "route_override": "",
+    "source_url": "",
+    "api_fallback_web": null,
+    "api_fallback_web_for": [],
+    "no_api_fallback_web_for": []
+  },
+  "summary": {
+    "total": 1,
+    "downloaded": 0,
+    "seconds": 14.6
+  },
+  "results": [
+    {
+      "doi": "10.1016/j.palaeo.2026.113606",
+      "title": "Millennial-scale hydroclimate variability of the Asian monsoon during MIS 9 from stalagmite records",
+      "language": "en",
+      "publisher": "Elsevier BV",
+      "route": "elsevier",
+      "route_reason": "supported_publisher",
+      "si_requested": false,
+      "provider": "elsevier",
+      "status": "credentials_missing",
+      "fallbackConfirmationRequired": false,
+      "configureUrl": "https://dev.elsevier.com/",
+      "oa_attempt": {
+        "status": "oa_not_found",
+        "assessment": "unknown"
+      }
+    }
+  ]
+}
