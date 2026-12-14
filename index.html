@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学术论文写作 · 模拟考试</title>
+<script>
+// 手机访问自动进入专用界面；链接带 desktop=1 时可强制使用电脑版。
+(function(){
+  var params = new URLSearchParams(location.search);
+  if (window.innerWidth <= 768 && !params.has('desktop')) {
+    location.replace('mobile.html');
+  }
+})();
+</script>
+<style>
+  :root { --ink:#1a1a2e; --accent:#2563eb; --green:#16a34a; --red:#dc2626; --line:#d8d8e0; --bg:#f4f6fb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--ink); color:#fff; padding:14px 24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:20px; font-weight:600; }
+  header .sub { font-size:12px; opacity:.75; }
+  main { max-width:1000px; margin:20px auto; padding:0 16px; }
+  .bar { position:sticky; top:0; z-index:10; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .bar .info { font-size:13px; color:#555; flex:1; }
+  .bar button { font-size:14px; padding:9px 16px; border:none; border-radius:6px; cursor:pointer; font-weight:600; }
+  .btn-ok { background:var(--accent); color:#fff; }
+  .btn-ghost { background:#fff; border:1px solid var(--line); color:var(--ink); }
+  .btn-ok:disabled { opacity:.5; cursor:not-allowed; }
+  .scorebox { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:16px; display:none; font-size:14px; }
+  .scorebox.show { display:block; }
+  .scorebox .big { font-size:26px; font-weight:800; }
+  .scorebox .ok { color:var(--green); } .scorebox .no { color:var(--red); }
+  .paper { background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 36px; }
+  .paper-head { text-align:center; border-bottom:2px solid #000; padding-bottom:12px; margin-bottom:18px; }
+  .paper-title { font-size:21px; font-weight:700; letter-spacing:3px; }
+  .paper-meta { font-size:12px; color:#555; margin-top:6px; }
+  .paper-info { display:flex; justify-content:space-between; font-size:13px; margin-top:10px; color:#333; }
+  .section-title { font-size:16px; font-weight:700; margin:22px 0 12px; padding:8px 12px; background:#eef2ff; border-left:4px solid var(--accent); border-radius:4px; }
+  .q { margin-bottom:18px; padding:10px 12px; border:1px solid transparent; border-radius:8px; page-break-inside:avoid; }
+  .q .stem { font-size:14px; line-height:1.9; }
+  .q .stem .no { font-weight:700; margin-right:4px; }
+  .opts { margin:8px 0 0 28px; font-size:14px; line-height:2; }
+  .opts label { display:block; cursor:pointer; }
+  .opts input { margin-right:8px; transform:scale(1.15); }
+  .fill-input { display:inline-block; min-width:120px; border:none; border-bottom:1px solid #000; font-size:14px; padding:2px 4px; margin:0 6px; background:#fafafa; }
+  .fill-ans { display:inline-block; min-width:110px; border-bottom:1px solid var(--green); margin:0 6px; font-weight:700; color:var(--green); }
+  .judge-opts { margin:8px 0 0 28px; font-size:14px; }
+  .judge-opts label { margin-right:24px; cursor:pointer; }
+  .short-ans { background:#f8fafc; border:1px dashed var(--line); border-radius:8px; padding:10px 14px; margin:8px 0 0 28px; font-size:13px; line-height:1.9; color:#333; white-space:pre-wrap; }
+  .ans-label { font-weight:700; color:var(--green); margin-right:4px; }
+  /* 批改态 */
+  .q.correct { border-color:var(--green); background:#f0fdf4; }
+  .q.wrong { border-color:var(--red); background:#fef2f2; }
+  .q.todo { border-color:var(--red); background:#fef2f2; }
+  .result { margin-top:8px; margin-left:28px; font-size:13px; line-height:1.8; }
+  .result .exp { color:#475569; }
+  .feedback-mark { margin-left:6px; font-weight:800; }
+  .feedback-mark.ok { color:var(--green); } .feedback-mark.no { color:var(--red); }
+  .hl-good { color:var(--green); font-weight:700; }
+  .hl-bad { color:var(--red); font-weight:700; }
+  .paper-footer { text-align:center; color:#888; font-size:12px; margin-top:26px; }
+  @media print {
+    body { background:#fff; }
+    header, .bar, .scorebox, .feedback-mark { display:none !important; }
+    main { max-width:none; margin:0; padding:0; }
+    .paper { border:none; padding:10px; }
+    .q { border:none; background:#fff !important; }
+    .result { display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>📝 学术论文写作 · 模拟考试</h1>
+  <span class="sub">不定项选择 20×1 分 ｜ 填空 10 题×2 空×1 分 ｜ 判断 10×1 分 ｜ 简答 5×10 分（直接呈现参考答案）</span>
+</header>
+
+<main>
+  <div class="bar">
+    <div class="info" id="barInfo">正在生成试卷…</div>
+    <button class="btn-ghost" id="btnNew">🔄 重新抽一套</button>
+    <button class="btn-ok" id="btnSubmit" onclick="submitExam()">✅ 交卷批改</button>
+    <button class="btn-ghost" onclick="window.print()">🖨 打印</button>
+  </div>
+
+  <div class="scorebox" id="scorebox"></div>
+
+  <div class="paper" id="paper">
+    <div class="paper-head">
+      <div class="paper-title">《学术论文写作》模 拟 考 试</div>
+      <div class="paper-meta">随机组卷 · 答案在交卷后显示 ｜ 简答题直接呈现参考答案</div>
+      <div class="paper-info"><span>姓名：＿＿＿＿＿＿＿</span><span>学号：＿＿＿＿＿＿＿</span><span>时间：＿＿＿＿＿＿＿</span></div>
+    </div>
+    <div id="sections"></div>
+    <div class="paper-footer">—— 学术论文写作 · 模拟考试系统 ——</div>
+  </div>
+</main>
+
+<script src="exam_bank.js"></script>
+<script src="exam_core.js"></script>
+<script>
+  var BANK = (window.EXAM_BANK || {}).questions || [];
+  var paper = null;
+  var graded = false;
+  var letterBank = 'ABCDEFGH';
+  window.addEventListener('load', function () { newPaper(); });
+
+  function newPaper() {
+    graded = false;
+    paper = ExamCore.generate(BANK);
+    var btn = document.getElementById('btnSubmit');
+    btn.textContent = '✅ 交卷批改';
+    btn.disabled = false;
+    btn.style.background = '';
+    document.getElementById('scorebox').classList.remove('show');
+    render();
+    document.getElementById('barInfo').textContent =
+      '试卷已生成：选择 ' + paper.sections[0].questions.length + ' + 填空 ' + paper.sections[1].questions.length +
+      ' + 判断 ' + paper.sections[2].questions.length + ' + 简答 ' + paper.sections[3].questions.length + ' 题，总分 100';
+  }
+
+  function render() {
+    var box = document.getElementById('sections');
+    box.innerHTML = '';
+    var no = 0;
+    paper.sections.forEach(function (sec, si) {
+      var h = document.createElement('div');
+      h.className = 'section-title';
+      h.textContent = ['一、不定项选择题（每题 1 分）', '二、填空题（每题两空，每空 1 分）', '三、判断题（每题 1 分）', '四、简答题（每题 10 分，参考答案已给出）'][si];
+      box.appendChild(h);
+      sec.questions.forEach(function (q, qi) {
+        no++;
+        var div = document.createElement('div');
+        div.className = 'q';
+        div.dataset.key = sec.type + ':' + qi;
+        var stem = document.createElement('div');
+        stem.className = 'stem';
+        stem.innerHTML = '<span class="no">' + no + '.</span> ' + esc(q.stem);
+        div.appendChild(stem);
+        if (sec.type === 'choice') {
+          var o = document.createElement('div'); o.className = 'opts';
+          q.options.forEach(function (opt, i) {
+            var l = document.createElement('label');
+            l.innerHTML = '<input type="checkbox" data-i="' + i + '"> ' + letterBank[i] + '. ' + esc(opt);
+            o.appendChild(l);
+          });
+          div.appendChild(o);
+        } else if (sec.type === 'fill') {
+          var f = document.createElement('div'); f.className = 'stem';
+          f.innerHTML = renderFillInputs(q.stem, no) + (q.ordered ? ' <span style="font-size:12px;color:#b45309">（按顺序作答）</span>' : ' <span style="font-size:12px;color:#64748b">（多空顺序不限）</span>');
+          div.innerHTML = ''; div.appendChild(f);
+        } else if (sec.type === 'judge') {
+          var j = document.createElement('div'); j.className = 'judge-opts';
+          j.innerHTML = '<label><input type="radio" name="j' + no + '" value="true"> √ 正确</label>' +
+                        '<label><input type="radio" name="j' + no + '" value="false"> × 错误</label>';
+          div.appendChild(j);
+        } else { // short
+          var a = document.createElement('div'); a.className = 'short-ans';
+          a.innerHTML = '<span class="ans-label">参考答案：</span>' + (q.answer || q.tip || '').replace(/\n/g, '<br>');
+          div.appendChild(a);
+        }
+        box.appendChild(div);
+      });
+    });
+  }
+
+  function renderFillInputs(stem, no) {
+    var parts = String(stem).split(/(____)/);
+    var out = '<span class="no">' + no + '.</span> ';
+    parts.forEach(function (p) {
+      if (p === '____') out += '<input class="fill-input" autocomplete="off">';
+      else out += esc(p);
+    });
+    return out;
+  }
+
+  function collectAnswers() {
+    var answers = {};
+    document.querySelectorAll('#sections .q').forEach(function (div) {
+      var key = div.dataset.key;
+      var sec = key.split(':')[0];
+      if (sec === 'choice') {
+        answers[key] = Array.prototype.map.call(div.querySelectorAll('input[type=checkbox]:checked'), function (c) { return parseInt(c.dataset.i); }).sort(function (a, b) { return a - b; });
+      } else if (sec === 'fill') {
+        answers[key] = Array.prototype.map.call(div.querySelectorAll('.fill-input'), function (i) { return i.value; });
+      } else if (sec === 'judge') {
+        var sel = div.querySelector('input[type=radio]:checked');
+        answers[key] = sel ? (sel.value === 'true') : null;
+      }
+    });
+    return answers;
+  }
+
+  function submitExam() {
+    if (graded) { newPaper(); return; }
+    var ans = collectAnswers();
+    var results = ExamCore.grade(paper.sections, ans);
+    graded = true;
+    var totals = { choice: 0, fill: 0, judge: 0 };
+    results.forEach(function (r) {
+      var q = r.q;
+      var div = document.querySelector('#sections .q[data-key="' + q.type + ':' + r.index + '"]');
+      if (!div) return;
+      if (q.type === 'short') { div.classList.add('correct'); return; }
+      div.classList.remove('correct', 'wrong', 'todo');
+      if (r.correct) { div.classList.add('correct'); totals[q.type] += r.score; }
+      else { div.classList.add(r.got === '（未作答）' ? 'todo' : 'wrong'); }
+      var res = document.createElement('div');
+      res.className = 'result';
+      var mk = r.correct ? '<span class="feedback-mark ok">✓ 正确</span>' : '<span class="feedback-mark no">✗ 错误</span>';
+      var exp = r.tip ? '<div class="exp">📖 ' + esc(r.tip) + '</div>' : '';
+      res.innerHTML = mk + '　<b>正确答案：</b>' + esc(r.expected) + (q.type === 'choice' ? '' : '') + '　<b>你的答案：</b>' + esc(r.got) + exp;
+      div.appendChild(res);
+      // choice option highlighting
+      if (q.type === 'choice') {
+        var userSet = (ans[q.type + ':' + r.index] || []);
+        div.querySelectorAll('.opts label').forEach(function (l) {
+          var i = parseInt(l.querySelector('input').dataset.i);
+          var isAns = q.answer.indexOf(i) >= 0, isMine = userSet.indexOf(i) >= 0;
+          if (isAns && isMine) l.innerHTML = '<input type="checkbox" checked disabled> <span class="hl-good">' + letterBank[i] + '. ' + esc(q.options[i]) + '</span>';
+          else if (isAns) l.innerHTML = '<input type="checkbox" checked disabled> <span class="hl-good">' + letterBank[i] + '. ' + esc(q.options[i]) + '</span>';
+          else if (isMine) l.innerHTML = '<input type="checkbox" checked disabled> <span class="hl-bad">' + letterBank[i] + '. ' + esc(q.options[i]) + '</span>';
+          else l.innerHTML = '<input type="checkbox" disabled> ' + letterBank[i] + '. ' + esc(q.options[i]);
+        });
+      }
+    });
+    var choiceScore = results.filter(r => r.q.type === 'choice').reduce((a, r) => a + r.score, 0);
+    var fillScore = results.filter(r => r.q.type === 'fill').reduce((a, r) => a + r.score, 0);
+    var judgeScore = results.filter(r => r.q.type === 'judge').reduce((a, r) => a + r.score, 0);
+    var shortScore = 5 * ExamCore.SCORE.short; // 简答直接呈现参考答案，计满分
+    var total = choiceScore + fillScore + judgeScore + shortScore;
+    var sb = document.getElementById('scorebox');
+    sb.classList.add('show');
+    sb.innerHTML =
+      '<div style="display:flex;gap:26px;flex-wrap:wrap;align-items:center">' +
+      '<div>总分 <span class="big">' + total.toFixed(1) + ' <small>/ 100</small></span></div>' +
+      '<div class="ok">✓ 选择 ' + choiceScore.toFixed(1) + ' / 20</div>' +
+      '<div class="ok">✓ 填空 ' + fillScore.toFixed(1) + ' / 20</div>' +
+      '<div class="ok">✓ 判断 ' + judgeScore.toFixed(1) + ' / 10</div>' +
+      '<div class="ok">✓ 简答 ' + shortScore + ' / 50（参考答案已呈现）</div>' +
+      '</div>' +
+      '<div style="margin-top:8px;font-size:12px;color:#64748b">提示：交卷后题目锁定；再点「交卷批改」或「重新抽一套」生成新卷。Parts标记：绿=正确、红=错误、粉=未作答。</div>';
+    var btn = document.getElementById('btnSubmit');
+    btn.textContent = '🔄 下一套试卷';
+    document.getElementById('barInfo').textContent = '批改完成：' + total.toFixed(1) + ' / 100 分';
+    // 交卷后锁定所有作答输入（选择、填空、判断）
+    document.querySelectorAll('#sections input').forEach(function (i) { i.disabled = true; });
+    document.getElementById('scorebox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  document.getElementById('btnNew').addEventListener('click', newPaper);
+</script>
+</body>
+</html>
