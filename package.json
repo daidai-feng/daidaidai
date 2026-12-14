@@ -1,0 +1,9 @@
+{
+  "name": "daidaidai-exam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "学术论文写作模拟考试题库",
+  "scripts": {
+    "test": "node scripts/validate_bank.js"
+  }
+}
