@@ -40,7 +40,14 @@ for (const [type, required] of Object.entries(core.SPEC)) {
   );
 }
 assert.equal(bank.meta.paper_spec.fill_blanks_per_question, 2, "填空题规格应为每题两空");
+assert.ok(Array.isArray(bank.meta.choice_slots), "题库 meta 缺少 choice_slots");
+assert.equal(
+  JSON.stringify(bank.meta.choice_slots),
+  JSON.stringify(core.CHOICE_SLOTS),
+  "meta.choice_slots 应与 exam_core.js 的固定专题配置一致",
+);
 
+const validExamSlots = new Set(core.CHOICE_SLOTS.map((slot) => slot.key));
 for (const [index, question] of questions.entries()) {
   const expectedId = `E${String(index + 1).padStart(3, "0")}`;
   const id = question.id;
@@ -54,6 +61,12 @@ for (const [index, question] of questions.entries()) {
   assert.ok(question.tip.trim().length > 0, `${id}: tip 不能为空`);
   assert.ok(!byId.has(id), `${id}: ID 重复`);
   byId.set(id, question);
+  if ("examSlot" in question) {
+    assert.ok(
+      validExamSlots.has(question.examSlot),
+      `${id}: 未知专题 ${question.examSlot}`,
+    );
+  }
 
   const stemKey = `${question.type}|${normalizeText(question.stem)}`;
   assert.ok(!stems.has(stemKey), `${id}: 与 ${stems.get(stemKey)} 题干重复`);
@@ -125,6 +138,8 @@ for (const [type, required] of Object.entries(core.SPEC)) {
 for (let round = 0; round < 300; round += 1) {
   const paper = core.generate(questions);
   const seenIds = new Set();
+  const choiceSlotCounts = Object.fromEntries(core.CHOICE_SLOTS.map((slot) => [slot.key, 0]));
+  let generalChoiceCount = 0;
   let expectedObjectiveScore = 0;
 
   paper.sections.forEach((section, sectionIndex) => {
@@ -138,6 +153,11 @@ for (let round = 0; round < 300; round += 1) {
       seenIds.add(question.id);
 
       if (section.type === "choice") {
+        if (question.examSlot) {
+          choiceSlotCounts[question.examSlot] += 1;
+        } else {
+          generalChoiceCount += 1;
+        }
         const original = byId.get(question.id);
         const originalCorrect = original.answer
           .map((answerIndex) => original.options[answerIndex])
@@ -150,12 +170,29 @@ for (let round = 0; round < 300; round += 1) {
           originalCorrect,
           `${question.id}: 选项乱序后答案映射错位`,
         );
+      } else {
+        assert.ok(
+          !question.examSlot,
+          `第 ${round + 1} 次组卷的 ${section.type} 题 ${question.id} 不应进入专题受限题池`,
+        );
       }
     });
     if (section.type !== "short") {
       expectedObjectiveScore += core.SPEC[section.type] * core.SCORE[section.type];
     }
   });
+  for (const slot of core.CHOICE_SLOTS) {
+    assert.equal(
+      choiceSlotCounts[slot.key],
+      slot.count,
+      `第 ${round + 1} 次组卷的「${slot.label}」题数应为 ${slot.count}`,
+    );
+  }
+  assert.equal(
+    generalChoiceCount,
+    core.SPEC.choice - core.CHOICE_SLOTS.reduce((sum, slot) => sum + slot.count, 0),
+    `第 ${round + 1} 次组卷的通用选择题数量不符`,
+  );
 
   const answers = {};
   paper.sections.forEach((section) => {
@@ -182,6 +219,16 @@ for (let round = 0; round < 300; round += 1) {
     "简答题应直接展示参考答案，不参与自动计分",
   );
 }
+
+// 任一固定专题题池不足时，应明确报错而不是静默生成不符合规格的试卷。
+const missingChemicalPool = questions.filter(
+  (question) => !(question.type === "choice" && question.examSlot === "chemical-notation"),
+);
+assert.throws(
+  () => core.generate(missingChemicalPool),
+  /化学符号书写/,
+  "缺少化学符号书写专题题池时应报错",
+);
 
 // 验证批改边界：不定项选择、填空题顺序/无序/归一化、判断与简答。
 const choiceQuestion = {
@@ -236,10 +283,28 @@ for (const page of ["index.html", "mobile.html"]) {
 const bankHtml = fs.readFileSync(path.join(root, "bank.html"), "utf8");
 assert.match(bankHtml, /<script src="exam_bank\.js"><\/script>/, "bank.html 未加载题库");
 
+const slotPoolSummary = core.CHOICE_SLOTS.map((slot) => {
+  const poolSize = questions.filter(
+    (question) => question.type === "choice" && question.examSlot === slot.key,
+  ).length;
+  return `${slot.label} ${poolSize}`;
+}).join("｜");
+const generalChoicePoolSize = questions.filter(
+  (question) => question.type === "choice" && !question.examSlot,
+).length;
+const eligibleFillCount = questions.filter(
+  (question) => question.type === "fill" && !question.examSlot && question.answer.length === 2,
+).length;
+const eligibleJudgeCount = questions.filter(
+  (question) => question.type === "judge" && !question.examSlot,
+).length;
+
 console.log(
   [
     `题库验证通过：共 ${questions.length} 题`,
-    `选择题 ${counts.choice}｜填空题 ${counts.fill}（全部可入卷）｜判断题 ${counts.judge}｜简答题 ${counts.short}`,
-    "已完成 300 轮随机组卷、选项乱序映射与满分批改验证",
+    `选择题 ${counts.choice}｜填空题 ${counts.fill}（可入卷 ${eligibleFillCount}）｜判断题 ${counts.judge}（可入卷 ${eligibleJudgeCount}）｜简答题 ${counts.short}`,
+    `固定专题池：${slotPoolSummary}｜通用选择题 ${generalChoicePoolSize}`,
+    "每套试卷固定为：期刊参考文献格式 1 题 + 学位论文参考文献 1 题 + 化学符号书写 1 题 + 通用选择题 17 题",
+    "已完成 300 轮随机组卷、选项乱序映射、专题数量约束与满分批改验证",
   ].join("\n"),
 );
