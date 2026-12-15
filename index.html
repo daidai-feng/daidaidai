@@ -53,10 +53,11 @@
   .q.correct { border-color:var(--green); background:#f0fdf4; }
   .q.wrong { border-color:var(--red); background:#fef2f2; }
   .q.todo { border-color:var(--red); background:#fef2f2; }
+  .q.partial { border-color:#d97706; background:#fffbeb; }
   .result { margin-top:8px; margin-left:28px; font-size:13px; line-height:1.8; }
   .result .exp { color:#475569; }
   .feedback-mark { margin-left:6px; font-weight:800; }
-  .feedback-mark.ok { color:var(--green); } .feedback-mark.no { color:var(--red); }
+  .feedback-mark.ok { color:var(--green); } .feedback-mark.no { color:var(--red); } .feedback-mark.partial { color:#b45309; }
   .hl-good { color:var(--green); font-weight:700; }
   .hl-bad { color:var(--red); font-weight:700; }
   .paper-footer { text-align:center; color:#888; font-size:12px; margin-top:26px; }
@@ -73,7 +74,7 @@
 <body>
 <header>
   <h1>📝 学术论文写作 · 模拟考试</h1>
-  <span class="sub">不定项选择 20×1 分（期刊格式、学位论文格式、化学符号各 1 题）｜ 填空 10 题×2 空×1 分 ｜ 判断 10×1 分 ｜ 简答 5×10 分（直接呈现参考答案）</span>
+  <span class="sub">不定项选择 20×1 分（期刊格式、学位论文格式、化学符号各 1 题）｜ 填空 10 题×2 空（无序每空 1 分，有序须两空全对）｜ 判断 10×1 分 ｜ 简答 5×10 分（直接呈现参考答案）</span>
 </header>
 
 <main>
@@ -127,7 +128,7 @@
     paper.sections.forEach(function (sec, si) {
       var h = document.createElement('div');
       h.className = 'section-title';
-      h.textContent = ['一、不定项选择题（每题 1 分）', '二、填空题（每题两空，每空 1 分）', '三、判断题（每题 1 分）', '四、简答题（每题 10 分，参考答案已给出）'][si];
+      h.textContent = ['一、不定项选择题（每题 1 分）', '二、填空题（无序每空 1 分；有固定顺序的须两空全对）', '三、判断题（每题 1 分）', '四、简答题（每题 10 分，参考答案已给出）'][si];
       box.appendChild(h);
       sec.questions.forEach(function (q, qi) {
         no++;
@@ -148,7 +149,7 @@
           div.appendChild(o);
         } else if (sec.type === 'fill') {
           var f = document.createElement('div'); f.className = 'stem';
-          f.innerHTML = renderFillInputs(q.stem, no) + (q.ordered ? ' <span style="font-size:12px;color:#b45309">（按顺序作答）</span>' : ' <span style="font-size:12px;color:#64748b">（多空顺序不限）</span>');
+          f.innerHTML = renderFillInputs(q.stem, no) + (q.ordered ? ' <span style="font-size:12px;color:#b45309">（固定顺序，须两空全对）</span>' : ' <span style="font-size:12px;color:#64748b">（顺序不限，每空 1 分）</span>');
           div.innerHTML = ''; div.appendChild(f);
         } else if (sec.type === 'judge') {
           var j = document.createElement('div'); j.className = 'judge-opts';
@@ -203,12 +204,14 @@
       var div = document.querySelector('#sections .q[data-key="' + q.type + ':' + r.index + '"]');
       if (!div) return;
       if (q.type === 'short') { div.classList.add('correct'); return; }
-      div.classList.remove('correct', 'wrong', 'todo');
+      div.classList.remove('correct', 'wrong', 'todo', 'partial');
       if (r.correct) { div.classList.add('correct'); totals[q.type] += r.score; }
+      else if (r.score > 0) { div.classList.add('partial'); }
       else { div.classList.add(r.got === '（未作答）' ? 'todo' : 'wrong'); }
       var res = document.createElement('div');
       res.className = 'result';
-      var mk = r.correct ? '<span class="feedback-mark ok">✓ 正确</span>' : '<span class="feedback-mark no">✗ 错误</span>';
+      var partial = !r.correct && r.score > 0;
+      var mk = r.correct ? '<span class="feedback-mark ok">✓ 正确</span>' : partial ? '<span class="feedback-mark partial">△ 部分正确（+' + r.score + ' 分）</span>' : '<span class="feedback-mark no">✗ 错误</span>';
       var exp = r.tip ? '<div class="exp">📖 ' + esc(r.tip) + '</div>' : '';
       res.innerHTML = mk + '　<b>正确答案：</b>' + esc(r.expected) + (q.type === 'choice' ? '' : '') + '　<b>你的答案：</b>' + esc(r.got) + exp;
       div.appendChild(res);

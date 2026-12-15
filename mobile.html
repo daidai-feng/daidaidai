@@ -41,7 +41,7 @@
   /* 成绩页 */
   .score-hero{padding:calc(28px + env(safe-area-inset-top)) 20px 26px;text-align:center;background:linear-gradient(145deg,#0f172a,#1e3a8a);color:#fff;border-radius:0 0 26px 26px}.score-hero .label{font-size:13px;opacity:.75}.score-hero .score{font-size:52px;font-weight:800;line-height:1.2}.score-hero .score small{font-size:18px;font-weight:500;opacity:.7}.score-hero p{font-size:14px;margin-top:7px;opacity:.9}
   .score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.score-item{background:#fff;border-radius:13px;padding:13px 15px}.score-item small{display:block;color:var(--muted);font-size:12px}.score-item b{font-size:20px}.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.secondary{min-height:48px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;color:#334155}.secondary.active{background:#eff6ff;border-color:var(--blue);color:var(--blue)}
-  .result-list-title{font-size:17px;font-weight:800;margin:22px 0 10px}.result-card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;border-left:4px solid var(--line)}.result-card.good{border-left-color:var(--green)}.result-card.bad{border-left-color:var(--red)}.result-card.ref{border-left-color:var(--blue)}.result-card .rhead{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:7px}.mark{font-weight:800}.mark.good{color:var(--green)}.mark.bad{color:var(--red)}.result-card .rstem{font-size:14px;font-weight:600;line-height:1.75}.answer-line{font-size:13px;margin-top:9px;line-height:1.75;word-break:break-word}.answer-line b{color:#15803d}.answer-line.user{color:#7f1d1d}.tip{margin-top:9px;padding:9px 11px;border-radius:9px;background:#f8fafc;color:#475569;font-size:12px;line-height:1.75}.empty{text-align:center;color:var(--muted);padding:30px 10px}.footer-space{height:calc(22px + env(safe-area-inset-bottom))}
+  .result-list-title{font-size:17px;font-weight:800;margin:22px 0 10px}.result-card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;border-left:4px solid var(--line)}.result-card.good{border-left-color:var(--green)}.result-card.bad{border-left-color:var(--red)}.result-card.partial{border-left-color:#d97706}.result-card.ref{border-left-color:var(--blue)}.result-card .rhead{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:7px}.mark{font-weight:800}.mark.good{color:var(--green)}.mark.bad{color:var(--red)}.mark.partial{color:#b45309}.result-card .rstem{font-size:14px;font-weight:600;line-height:1.75}.answer-line{font-size:13px;margin-top:9px;line-height:1.75;word-break:break-word}.answer-line b{color:#15803d}.answer-line.user{color:#7f1d1d}.tip{margin-top:9px;padding:9px 11px;border-radius:9px;background:#f8fafc;color:#475569;font-size:12px;line-height:1.75}.empty{text-align:center;color:var(--muted);padding:30px 10px}.footer-space{height:calc(22px + env(safe-area-inset-bottom))}
   @media(min-width:700px){body{background:#e2e8f0}.screen{max-width:680px;margin:auto;background:var(--bg)}.bottom-bar{left:50%;right:auto;width:680px;transform:translateX(-50%)}}
 </style>
 </head>
@@ -51,7 +51,7 @@
   <div class="wrap">
     <div class="rule-card">
       <div class="rule"><span class="num">20</span><div><b>不定项选择题</b><small>每题 1 分；固定含期刊格式、学位论文格式、化学符号各 1 题，其余 17 题随机</small></div></div>
-      <div class="rule"><span class="num">10</span><div><b>填空题</b><small>每题 2 空，每空 1 分，默认顺序不限</small></div></div>
+      <div class="rule"><span class="num">10</span><div><b>填空题</b><small>无序题每空 1 分；有固定顺序的须两空全对才得分</small></div></div>
       <div class="rule"><span class="num">10</span><div><b>判断题</b><small>每题 1 分，判断正误</small></div></div>
       <div class="rule"><span class="num">5</span><div><b>简答题</b><small>每题 10 分，直接呈现参考答案</small></div></div>
     </div>
@@ -138,12 +138,12 @@
   function renderQuestion(){
     if(!flat.length)return;
     var item=flat[current],q=item.q,key=keyOf(item),a=answers[key];
-    var html='<div class="badges"><span class="badge">'+typeName(item.type)+'</span><span class="badge score">'+(item.type==='short'?'10 分':(item.type==='fill'?'2 分（2 空）':'1 分'))+'</span>'+(q.ordered?'<span class="badge order">按顺序作答</span>':'')+'</div>';
+    var html='<div class="badges"><span class="badge">'+typeName(item.type)+'</span><span class="badge score">'+(item.type==='short'?'10 分':(item.type==='fill'?(q.ordered?'2 分（两空全对）':'2 分（每空 1 分）'):'1 分'))+'</span>'+(q.ordered?'<span class="badge order">按顺序作答</span>':'')+'</div>';
     html+='<div class="qno">第 '+(current+1)+' 题</div><div class="stem">'+formatStem(q)+'</div>';
     if(item.type==='choice'){
       html+='<div class="options">'+q.options.map(function(opt,i){var checked=a&&a.indexOf(i)>=0?' checked':'';return '<label class="opt"><input type="checkbox" data-i="'+i+'"'+checked+'><span class="letter">'+LETTERS[i]+'</span><span class="opt-text">'+esc(opt)+'</span></label>';}).join('')+'</div>';
     }else if(item.type==='fill'){
-      html+='<div class="order-hint">'+(q.ordered?'本题各空有固定顺序，请依次填写':'各空答案顺序不限，写对即可')+'</div><div class="fill-inputs">';
+      html+='<div class="order-hint">'+(q.ordered?'本题各空有固定顺序，须两空全对才得分':'各空答案顺序不限，每答对一空得 1 分')+'</div><div class="fill-inputs">';
       for(var i=0;i<q.answer.length;i++){var val=a&&a[i]?esc(a[i]):'';html+='<div class="fill-row"><label>第 '+(i+1)+' 空</label><input class="fill-input" data-i="'+i+'" value="'+val+'" placeholder="请输入答案" autocomplete="off"></div>';}
       html+='</div>';
     }else if(item.type==='judge'){
@@ -184,8 +184,8 @@
     $('resultListTitle').textContent=onlyWrong?'错题解析（'+list.length+' 题）':'逐题解析';
     if(!list.length){$('resultList').innerHTML='<div class="empty">🎉 客观题全部答对，没有错题！</div>';return;}
     $('resultList').innerHTML=list.map(function(r){
-      var num=originalNumber(r),isShort=r.q.type==='short',cls=isShort?'ref':(r.correct?'good':'bad'),mark=isShort?'参考答案':(r.correct?'✓ 正确':'✗ 错误');
-      var h='<div class="result-card '+cls+'"><div class="rhead"><span>第 '+num+' 题 · '+typeName(r.q.type)+'</span><span class="mark '+(r.correct?'good':'bad')+'">'+mark+'</span></div><div class="rstem">'+esc(r.q.stem)+'</div>';
+      var num=originalNumber(r),isShort=r.q.type==='short',partial=!isShort&&!r.correct&&r.score>0,cls=isShort?'ref':(r.correct?'good':partial?'partial':'bad'),markState=r.correct?'good':partial?'partial':'bad',mark=isShort?'参考答案':(r.correct?'✓ 正确':partial?'△ 部分正确（+'+r.score+' 分）':'✗ 错误');
+      var h='<div class="result-card '+cls+'"><div class="rhead"><span>第 '+num+' 题 · '+typeName(r.q.type)+'</span><span class="mark '+markState+'">'+mark+'</span></div><div class="rstem">'+esc(r.q.stem)+'</div>';
       if(isShort){h+='<div class="short-answer"><b>参考答案：</b>\n'+esc(r.q.answer||'')+'</div>';}
       else{h+='<div class="answer-line"><b>正确答案：</b>'+esc(r.expected)+'</div><div class="answer-line user"><b>你的答案：</b>'+esc(r.got)+'</div>'+(r.tip?'<div class="tip">📖 '+esc(r.tip)+'</div>':'');}
       return h+'</div>';

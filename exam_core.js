@@ -79,7 +79,7 @@
     types.slice(1).forEach(function (t) {
       var pool = shuffle(bank.filter(function (q) {
         if (q.type !== t || used.has(q.id) || q.examSlot) return false;
-        // 填空题固定每题两空，每空 1 分；不抽单空或三空及以上题目。
+        // 填空题固定两空：无序题每空 1 分；有序题两空全对得 2 分。不抽单空或三空及以上题目。
         if (t === "fill" && (!Array.isArray(q.answer) || q.answer.length !== 2)) return false;
         return true;
       }));
@@ -154,7 +154,9 @@
             }
           }
           correct = hit === blanks;
-          score = blanks ? SCORE.fill * hit / blanks : 0;
+          if (!blanks) score = 0;
+          else if (q.ordered) score = correct ? SCORE.fill : 0;
+          else score = SCORE.fill * hit / blanks;
           got = gotList.join(" / ");
           expected = q.answer.join(" / ");
         } else if (sec.type === "judge") {

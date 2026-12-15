@@ -251,7 +251,12 @@ const orderedFill = {
 };
 const orderedSection = [{ type: "fill", questions: [orderedFill] }];
 assert.equal(core.grade(orderedSection, { "fill:0": ["甲", "乙"] })[0].score, 2);
-assert.equal(core.grade(orderedSection, { "fill:0": ["乙", "甲"] })[0].score, 0);
+const orderedReversed = core.grade(orderedSection, { "fill:0": ["乙", "甲"] })[0];
+assert.equal(orderedReversed.score, 0);
+assert.equal(orderedReversed.correct, false);
+const orderedOneCorrect = core.grade(orderedSection, { "fill:0": ["甲", "错误"] })[0];
+assert.equal(orderedOneCorrect.score, 0, "有序填空题只答对一空不得分");
+assert.equal(orderedOneCorrect.correct, false);
 
 const unorderedFill = {
   type: "fill",
@@ -262,7 +267,9 @@ const unorderedFill = {
 const unorderedSection = [{ type: "fill", questions: [unorderedFill] }];
 assert.equal(core.grade(unorderedSection, { "fill:0": ["RNA", "DNA"] })[0].score, 2);
 assert.equal(core.grade(unorderedSection, { "fill:0": ["dna", "r.n.a."] })[0].score, 2);
-assert.equal(core.grade(unorderedSection, { "fill:0": ["DNA", "错误"] })[0].score, 1);
+const unorderedOneCorrect = core.grade(unorderedSection, { "fill:0": ["DNA", "错误"] })[0];
+assert.equal(unorderedOneCorrect.score, 1, "无序填空题答对一空应得 1 分");
+assert.equal(unorderedOneCorrect.correct, false);
 
 const judgeQuestion = { type: "judge", stem: "判断", answer: false, tip: "解析" };
 const judgeSection = [{ type: "judge", questions: [judgeQuestion] }];
@@ -305,6 +312,7 @@ console.log(
     `选择题 ${counts.choice}｜填空题 ${counts.fill}（可入卷 ${eligibleFillCount}）｜判断题 ${counts.judge}（可入卷 ${eligibleJudgeCount}）｜简答题 ${counts.short}`,
     `固定专题池：${slotPoolSummary}｜通用选择题 ${generalChoicePoolSize}`,
     "每套试卷固定为：期刊参考文献格式 1 题 + 学位论文参考文献 1 题 + 化学符号书写 1 题 + 通用选择题 17 题",
+    "填空题计分已验证：无序题答对一空得 1 分；有序题仅两空全对得 2 分",
     "已完成 300 轮随机组卷、选项乱序映射、专题数量约束与满分批改验证",
   ].join("\n"),
 );
